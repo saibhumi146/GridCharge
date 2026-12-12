@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoltGrid | EV Charging Network</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="brand">⚡ VoltGrid <span>EV Charging Network</span></div>
+  <ul class="nav-links">
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#stations">Stations</a></li>
+    <li><a href="#bookings">Bookings</a></li>
+    <li><a href="#analytics">Analytics</a></li>
+    <li><a href="#explorer">Data Explorer</a></li>
+  </ul>
+  <div class="nav-right">
+    <label class="live"><input type="checkbox" id="liveToggle" checked> Live</label>
+    <span class="status"><i class="dot" id="dot"></i><span id="statusText">Connecting...</span></span>
+    <button class="btn" id="refreshBtn">Refresh</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-text">
+    <h1>Smart EV Charging &amp; Grid Management</h1>
+    <p>A live view of the MongoDB database <b>ev_charging_db</b>. Run any operation in MongoDB and watch this page update.</p>
+  </div>
+  <div class="kpi-grid" id="kpis"></div>
+</header>
+
+<main>
+  <section id="dashboard">
+    <h2 class="sec-title">Dashboard <small>Charts built from aggregation pipelines</small></h2>
+    <div class="chart-grid">
+      <div class="card"><h3>Revenue by Station</h3><div class="chart-box"><canvas id="chartStation"></canvas></div></div>
+      <div class="card"><h3>Charging Time Patterns</h3><div class="chart-box"><canvas id="chartUsage"></canvas></div></div>
+      <div class="card wide"><h3>Revenue by Tariff Plan</h3><div class="chart-box"><canvas id="chartTariff"></canvas></div></div>
+    </div>
+  </section>
+
+  <section id="stations">
+    <h2 class="sec-title">Charging Stations <small>stations + substations + chargers + tariffs</small></h2>
+    <div class="toolbar">
+      <label>City</label>
+      <select id="cityFilter"></select>
+      <span class="count" id="stationCount"></span>
+    </div>
+    <div class="station-grid" id="stationGrid"></div>
+  </section>
+
+  <section id="bookings">
+    <h2 class="sec-title">Bookings <small>joined across 5 collections using $lookup</small></h2>
+    <div class="toolbar">
+      <input type="text" id="bookingSearch" placeholder="Search user, vehicle, station, city...">
+      <span class="count" id="bookingCount"></span>
+    </div>
+    <div class="card table-card"><div class="table-wrap" id="bookingTable"></div></div>
+  </section>
+
+  <section id="analytics">
+    <h2 class="sec-title">Analytics Reports <small>aggregation pipelines on charging_sessions</small></h2>
+    <div class="tabs" id="reportTabs">
+      <button class="tab active" data-report="station">Revenue by Station</button>
+      <button class="tab" data-report="monthly">Revenue by Month</button>
+      <button class="tab" data-report="tariff">Revenue by Tariff</button>
+      <button class="tab" data-report="usage">Usage Pattern (Data Mining)</button>
+    </div>
+    <div class="card">
+      <p class="desc" id="reportDesc"></p>
+      <code class="cmd" id="reportCmd"></code>
+      <div class="table-wrap" id="reportTable"></div>
+    </div>
+  </section>
+
+  <section id="explorer">
+    <h2 class="sec-title">Data Explorer <small>read-only view of any collection</small></h2>
+    <div class="toolbar">
+      <label>Collection</label>
+      <select id="explorerCol"></select>
+      <input type="text" id="explorerSearch" placeholder="Filter rows...">
+      <span class="count" id="explorerCount"></span>
+    </div>
+    <code class="cmd" id="explorerCmd"></code>
+    <div class="card table-card"><div class="table-wrap" id="explorerTable"></div></div>
+  </section>
+</main>
+
+<footer>
+  <p>Advanced Database Management System | Mini Project | Node.js + Express + MongoDB</p>
+  <p id="lastUpdated"></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
+
+
+
